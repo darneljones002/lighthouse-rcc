@@ -1,0 +1,172 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Archivo";
+  src: url("./assets/fonts/archivo-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("./assets/fonts/inter-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@theme {
+  --color-ink: #22152f;
+  --color-deep: #210D3D;
+  --color-primary: #35165D;
+  --color-purple-light: #7543A6;
+  --color-gold: #F2CA75;
+  --color-gold-light: #FFE6AC;
+  --color-gold-dark: #79531a;
+  --color-paper: #FFFFFF;
+  --color-cream: #F9F7F1;
+  --color-sand: #F0ECE4;
+  --color-lavender: #F1EBF8;
+  --color-muted: #665C70;
+  --font-display: "Archivo", "Arial", sans-serif;
+  --font-body: "Inter", "Arial", sans-serif;
+  --animate-rise: rise 750ms cubic-bezier(.2,.8,.2,1) both;
+  --animate-settle: settle 1300ms cubic-bezier(.2,.8,.2,1) both;
+  --animate-marquee: marquee 34s linear infinite;
+
+  @keyframes rise { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes settle { from { transform: scale(1.06); } to { transform: scale(1); } }
+  @keyframes marquee { to { transform: translateX(-50%); } }
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
+body { margin: 0; background: var(--color-paper); color: var(--color-ink); font-family: var(--font-body); -webkit-font-smoothing: antialiased; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid #94651D; outline-offset: 4px; }
+h1,h2,h3,h4 { text-wrap: balance; }
+.font-display { font-weight: 700; letter-spacing: -.025em; }
+::selection { color: var(--color-deep); background: var(--color-gold); }
+
+.section-shell { width: min(100%, 1360px); margin-inline: auto; padding-inline: clamp(1.25rem, 4vw, 3.5rem); }
+.section-pad { padding-block: clamp(3.5rem, 6vw, 6.5rem); }
+.eyebrow { color: var(--color-muted); font-size: .74rem; letter-spacing: .15em; font-weight: 750; text-transform: uppercase; }
+.section-title { font-family: var(--font-display); font-weight: 790; letter-spacing: -.045em; line-height: 1.06; font-size: clamp(2.2rem, 4.4vw, 4rem); }
+.hero-title { font-family: var(--font-display); font-weight: 850; letter-spacing: -.062em; line-height: 1.01; font-size: clamp(2.65rem, 4.5vw, 4.65rem); }
+.hero-media { min-height: 23rem; }
+@media (min-width: 640px) { .hero-media { min-height: 31rem; } }
+@media (min-width: 1024px) { .hero-media { min-height: 36rem; } }
+
+.action { display: inline-flex; min-height: 3rem; align-items: center; justify-content: center; gap: .6rem; border-radius: 999px; padding: .8rem 1.45rem; font-size: .94rem; font-weight: 700; transition: background-color 200ms, color 200ms, transform 200ms, box-shadow 200ms; }
+.action:hover { transform: translateY(-2px); }
+.action-primary { color: white; background: var(--color-primary); }
+.action-primary:hover { background: var(--color-deep); box-shadow: 0 6px 18px #210d3d24; }
+.action-gold { color: var(--color-deep); background: var(--color-gold); }
+.action-gold:hover { background: var(--color-gold-light); }
+.action-outline { color: var(--color-primary); border: 1px solid #35165d40; }
+.action-outline:hover { background: var(--color-lavender); }
+.action-outline-light { color: white; border: 1px solid #ffffff80; }
+.action-outline-light:hover { background: #ffffff16; }
+
+.nav-panel { box-shadow: 0 20px 35px #210d3d16; }
+.marquee-paused .marquee-track, .marquee-shell:hover .marquee-track, .marquee-shell:focus-within .marquee-track { animation-play-state: paused; }
+.reveal-wrap { transition: opacity 680ms cubic-bezier(.2,.8,.2,1), transform 680ms cubic-bezier(.2,.8,.2,1); }
+.reveal-wrap[data-reveal="waiting"] { opacity: 0; transform: translateY(24px); }
+.reveal-wrap[data-reveal="waiting"]:focus-within { opacity: 1; transform: none; }
+.event-carousel { scrollbar-color: #b8a7ca transparent; scrollbar-width: thin; }
+.event-carousel > li { flex: 0 0 85%; scroll-snap-align: start; }
+@media (min-width: 640px) { .event-carousel > li { flex-basis: calc((100% - 1rem) / 2); } }
+@media (min-width: 1024px) { .event-carousel > li { flex-basis: calc((100% - 2.5rem) / 3); } }
+.welcome-dialog { max-width: min(530px, calc(100vw - 2rem)); max-height: 88dvh; margin: auto; border: 0; padding: 0; border-radius: 1.5rem; overflow: auto; box-shadow: 0 24px 80px #210d3d50; }
+.welcome-dialog::backdrop { background: #14091dcc; backdrop-filter: blur(4px); }
+.welcome-dialog[open] { animation: rise 320ms ease-out both; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  .reveal-wrap[data-reveal] { transform: none !important; opacity: 1 !important; }
+  .action:hover { transform: none; }
+}
+
+/* =========================================
+   LRCC — Animated Lighthouse
+   ========================================= */
+
+.hero-gradient {
+  background:
+    radial-gradient(
+      ellipse at 85% 65%,
+      #7543a6 0%,
+      transparent 55%
+    ),
+    linear-gradient(
+      135deg,
+      #210d3d 0%,
+      #35165d 60%,
+      #492477 100%
+    );
+}
+
+.lighthouse-beam {
+  transform-origin: 147px 108px;
+  animation: beacon-sweep 9s ease-in-out infinite;
+}
+
+.lighthouse-glow {
+  animation: beacon-glow 4s ease-in-out infinite;
+}
+
+.lighthouse-waves {
+  animation: ocean-movement 6s ease-in-out infinite;
+}
+
+.lighthouse-stars {
+  animation: beacon-glow 5s ease-in-out infinite;
+}
+
+@keyframes beacon-sweep {
+  0%, 100% {
+    transform: rotate(-9deg);
+    opacity: 0.65;
+  }
+
+  50% {
+    transform: rotate(12deg);
+    opacity: 1;
+  }
+}
+
+@keyframes beacon-glow {
+  0%, 100% {
+    opacity: 0.65;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes ocean-movement {
+  0%, 100% {
+    transform: translateX(-8px);
+  }
+
+  50% {
+    transform: translateX(8px);
+  }
+}
+
+.lighthouse-paused * {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lighthouse-beam,
+  .lighthouse-glow,
+  .lighthouse-waves,
+  .lighthouse-stars {
+    animation: none !important;
+  }
+}
+
+.nav-link { font-size: .82rem; font-weight: 720; letter-spacing: .02em; white-space: nowrap; transition: color 180ms; }
+.nav-link:hover, .nav-link[aria-expanded="true"] { color: var(--color-purple-light); }
